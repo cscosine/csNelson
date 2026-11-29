@@ -14,7 +14,7 @@ template <int matTypeU, int matTypeV, int matTypeW, class T, int BU, int BV, int
           int choleskyOrderingS>
 SolverDiagonalBlocksInverseWWtMultSchur<matTypeU, matTypeV, matTypeW, T, BU, BV, NBU, NBV, SType,
                                         choleskyOrderingS>::SolverDiagonalBlocksInverseWWtMultSchur()
-    : _settings(_Vinv.settings(), _WVinv.settings(), _wwtMult.settings(), _WtX.settings()), _uv_maxAbsHDiag(-1) {}
+    : _uv_maxAbsHDiag(-1), _settings(_Vinv.settings(), _WVinv.settings(), _wwtMult.settings(), _WtX.settings()) {}
 
 template <int matTypeU, int matTypeV, int matTypeW, class T, int BU, int BV, int NBU, int NBV, int SType,
           int choleskyOrderingS>

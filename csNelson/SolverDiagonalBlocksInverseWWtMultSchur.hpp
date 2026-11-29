@@ -56,11 +56,11 @@ struct SolverDiagonalBlocksInverseWWtMultSchurIterationSettings {
   MatrixWWtMultiplierSettings &WVinvWt;
   MatrixWtXMultiplierSettings &WtX;
 
-  SolverDiagonalBlocksInverseWWtMultSchurIterationSettings(MatrixDiagInvSettings &Vinv,
-                                                           MatrixWVinvMultiplierSettings &WVinv,
-                                                           MatrixWWtMultiplierSettings &WVinvWt,
-                                                           MatrixWtXMultiplierSettings &WtX)
-      : Vinv(Vinv), WVinv(WVinv), WVinvWt(WVinvWt), WtX(WtX) {}
+  SolverDiagonalBlocksInverseWWtMultSchurIterationSettings(MatrixDiagInvSettings &vinvSettings,
+                                                           MatrixWVinvMultiplierSettings &wvinvSettings,
+                                                           MatrixWWtMultiplierSettings &wvinvWtSettings,
+                                                           MatrixWtXMultiplierSettings &wtXSettings)
+      : Vinv(vinvSettings), WVinv(wvinvSettings), WVinvWt(wvinvWtSettings), WtX(wtXSettings) {}
 };
 
 template <int matTypeU, int matTypeV, int matTypeW, class T, int BU, int BV, int NBU, int NBV, int SType,

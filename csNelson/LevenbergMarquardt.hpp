@@ -61,7 +61,7 @@ public:
   struct OutStats {
     int it;
     std::vector<InStats> subit;
-    OutStats(int it, int reserveIn) : it(it) { subit.reserve(reserveIn); }
+    OutStats(int iteration, int reserveIn) : it(iteration) { subit.reserve(reserveIn); }
   };
 
 private:

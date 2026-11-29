@@ -38,7 +38,7 @@ class BA_Problem
                               matVType, matWType, double, 6, 3, csBlockMatrix::Dynamic, csBlockMatrix::Dynamic>;
 
 public:
-  BA_Problem(int nc, int np, int ne) : _poses(nc), _points(np), _camera(100, 100, 50, 50, 100, 100) {
+  BA_Problem(int nc, int np, int ne) : _camera(100, 100, 50, 50, 100, 100), _poses(nc), _points(np) {
     const double radius_points = 1;
     for (int i = 0; i < _points.size(); i++) {
       _points[i] = Eigen::Vector3d::Random() * radius_points;
@@ -77,7 +77,7 @@ public:
   void addNoise() {
 
     for (int i = 1; i < _poses.size(); i++) {
-      auto alg = csLie::SE3Algd();
+      auto alg = csLie::SE3Tangentd();
       alg.head<3>() = Eigen::Vector3d() * 0.001;
       alg.tail<3>() = Eigen::Vector3d() * 0.001;
       _poses[i] = csLie::se3Exp(alg) * _poses[i];
@@ -139,7 +139,7 @@ public:
       _points[i] += inc.bV().segment(i - 1);
     }
     for (int i = 1; i < _poses.size(); i++) {
-      _poses[i] = csLie::se3Exp(csLie::SE3Algd(inc.bU().segment(this->user2internalIndexesU()(i - 1)))) * _poses[i];
+      _poses[i] = csLie::se3Exp(csLie::SE3Tangentd(inc.bU().segment(this->user2internalIndexesU()(i - 1)))) * _poses[i];
     }
   }
 };
@@ -170,7 +170,7 @@ public:
 
     if (hessians) {
       this->_pC = pose * point;
-      _d_pC_d_gamma = csLie::se3JacobianLeftZeroPerturbationPointTransformation(_pC);
+      _d_pC_d_gamma = csLie::se3PointJacobianLeft(_pC);
       this->_pZ1 = csCamera::Utils::points3D_to_z1_jacob(_pC, _d_pZ1_d_pC);
       this->_pImg = this->section().camera().pointsZ1_to_image_jacobian(_pZ1, _d_pImg_d_pZ1);
 

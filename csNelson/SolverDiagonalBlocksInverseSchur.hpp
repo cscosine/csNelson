@@ -52,7 +52,7 @@ struct SolverDiagonalBlocksInverseSchurTimeStats {
 
 struct SolverDiagonalBlocksInverseSchurSettings {
   MatrixDiagInvSettings &settings;
-  SolverDiagonalBlocksInverseSchurSettings(MatrixDiagInvSettings &settings) : settings(settings) {}
+  SolverDiagonalBlocksInverseSchurSettings(MatrixDiagInvSettings &diagInvSettings) : settings(diagInvSettings) {}
 };
 
 template <int matTypeU, int matTypeV, int matTypeW, class T, int BU, int BV, int NBU, int NBV, int wrapperUType,
