@@ -17,6 +17,9 @@ cs_initialize_project(
   DEFAULT_CONFIG Debug Release Paranoid Coverage Sanitize
   DEFAULT_CONFIG_MAPPED RelWithDebInfo
   MAPPED_TO "RelWithDebInfo,Release,"
+  # the coverage of the tests may not drop below (percent; measured with csCMake 1.3.0: 21.76 / 14.92)
+  COVERAGE_MINIMUM_LINES 20
+  COVERAGE_MINIMUM_BRANCHES 12
 )
 
 # add libs, executables, etc
