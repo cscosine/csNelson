@@ -86,8 +86,9 @@ argument are meaningless.
 - **Template parameter explosion**: `DoubleSection` takes 11 template parameters, and solver selection goes
   through nested traits. This needs a facade of type aliases or preset configurations
   (e.g. `BAProblem<CamDim, PointDim>`).
-- **About 80 test files differ only in storage layout** (`testDoublesection{F,D,V}{F,D}{F,D}{F,D}.cpp`); use
-  `TEMPLATE_TEST_CASE`.
+- **Few tests**: one small `SingleSection` problem (`tests/TestPointsProblem.cpp`: 2D points from ranges to
+  anchors and displacements, Gauss-Newton and Levenberg-Marquardt, dense and sparse layouts and solvers). No test
+  of `DoubleSection`, the Schur solvers, n-ary edges or the parallel paths.
 - No robust losses, no automatic differentiation, no covariance, only two variable groups (U and V).
 
 ## Compared with existing libraries

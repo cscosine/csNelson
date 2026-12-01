@@ -5,7 +5,8 @@ namespace csNelson {
 
 void BaseSection::updateHessianBlocks(const ParallelExecSettings &settings) {
 
-  const int chunkSize = settings.chunkSize();
+  // read only by the OpenMP pragmas (schedule(..., chunkSize)): unused without OpenMP
+  [[maybe_unused]] const int chunkSize = settings.chunkSize();
   const int numEval = int(this->_computationUnits.size());
   const int reqNumThread = std::min(numEval, settings.maxNumThreads());
 
@@ -80,7 +81,8 @@ void BaseSection::evaluateEdges(const ParallelExecSettings &settings, bool hessi
 
   double chi2 = 0;
 
-  const int chunkSize = settings.chunkSize();
+  // read only by the OpenMP pragmas (schedule(..., chunkSize)): unused without OpenMP
+  [[maybe_unused]] const int chunkSize = settings.chunkSize();
   const int numEval = int(this->_edgesVector.size());
   const int reqNumThread = std::min(numEval, settings.maxNumThreads());
 

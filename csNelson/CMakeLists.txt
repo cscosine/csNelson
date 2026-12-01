@@ -106,7 +106,6 @@ cs_target_link_libraries(
     csNelson::cscmake_base_include
 )
 
-# TODO(sc) re-enable tests
-# add_subdirectory(tests)
+add_subdirectory(tests)
 
 cs_install_target(csNelson COMPONENT csNelson DEFAULT)
