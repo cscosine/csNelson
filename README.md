@@ -36,3 +36,10 @@ is not settled.
 
 [`sample/`](sample/) shows how the library is used. It is built with the library, and it is a csCMake project of its own:
 csoptimization builds it alone, on a clean machine, against the package just made, and starts it on another one.
+
+## Sample data
+
+`samples/ladybug_49_7776-sparsityPattern.txt` is the sparsity pattern (which camera observes which point) of the
+Ladybug problem with 49 cameras and 7776 points of the
+[Bundle Adjustment in the Large](https://grail.cs.washington.edu/projects/bal/) dataset: S. Agarwal, N. Snavely,
+S. M. Seitz and R. Szeliski, "Bundle Adjustment in the Large", European Conference on Computer Vision, 2010.
